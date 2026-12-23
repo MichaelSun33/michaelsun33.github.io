@@ -38,6 +38,6 @@ This repository is public, and deleted files stay in its history. Do not add tra
 
 ## Credits
 
-Into It uses the Low Poly Storage Pack by Broken Vector. Its music is by Osten Yu and Jiayong Sun. The 2022 jam prototype was made with Nofer Xue. Debug Diner was made by a team of six.
+Into It uses the Low Poly Storage Pack by Broken Vector. Its music is by Osten Yu and Jiayong Sun. Debug Diner was made by a team of six.
 
 Fonts are Archivo, Pixelify Sans, and Michroma (SIL Open Font License), and Special Elite (Apache License 2.0).
