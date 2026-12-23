@@ -18,6 +18,7 @@ This is a plain HTML and CSS site. There is nothing to install and nothing to bu
 | `assets/site.js` | Menu button, the switch demo on Into It, and the reading position |
 | `assets/img/`, `assets/video/`, `assets/fonts/` | Images, video, and fonts |
 | `code/into-it/` | Unity scripts shown on the Into It page |
+| `downloads/` | The Windows build of Into It |
 
 ## Common edits
 
