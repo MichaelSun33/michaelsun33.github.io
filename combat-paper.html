@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Combat System Design for Action Games | Jiayong Sun</title>
+  <meta name="description" content="A peer-reviewed paper on melee combat systems by Jiayong Sun and José P. Zagal, Proceedings of DiGRA 2026.">
+  <meta name="author" content="Jiayong Sun">
+  <link rel="canonical" href="https://michaelsun33.github.io/combat-paper.html">
+  <meta property="og:title" content="Combat System Design for Action Games | Jiayong Sun">
+  <meta property="og:description" content="A peer-reviewed paper on melee combat systems by Jiayong Sun and José P. Zagal, Proceedings of DiGRA 2026.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://michaelsun33.github.io/combat-paper.html">
+  <meta property="og:image" content="https://michaelsun33.github.io/assets/img/into-it/og.jpg">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body class="project paper">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="rail">
+      <a class="name" href="index.html">Jiayong Sun</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Site">
+        <ul>
+          <li><a href="index.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Home</span></a></li>
+          <li><a href="into-it.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Into It</span></a></li>
+          <li><a href="debug-diner.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Debug Diner</span></a></li>
+          <li><a href="combat-paper.html" aria-current="page"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Combat paper</span></a></li>
+          <li><a href="post-apocalyptic.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Post-Apocalyptic</span></a></li>
+        </ul>
+        <ul>
+          <li><a href="about.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>About</span></a></li>
+          <li><a href="resume.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Resume</span></a></li>
+        </ul>
+        <ul>
+          <li><a href="https://github.com/MichaelSun33">GitHub</a></li>
+          <li><a href="mailto:a2710225260@gmail.com">Email</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="top">
+        <h1>Combat System Design for Action Games</h1>
+        <p class="lead">Key Concepts and Styles. A peer-reviewed paper that describes how the parts of a melee combat system add up to a style.</p>
+        <div class="actions">
+      <a class="button" href="https://doi.org/10.26503/dl.v2026i3.2805">Read the paper<small>DiGRA Digital Library</small></a>
+      <a class="second" href="sekiro-posture.html">Read the Sekiro analysis</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>First author</dd></div>
+          <div><dt>Co-author</dt><dd>José P. Zagal</dd></div>
+          <div><dt>Published in</dt><dd>Proceedings of DiGRA 2026</dd></div>
+          <div><dt>Presented at</dt><dd>Maynooth University, Ireland, June 2026</dd></div>
+          <div><dt>Games analyzed</dt><dd>Devil May Cry 5, Dark Souls III, Monster Hunter: World, Nioh 2, Sekiro: Shadows Die Twice, Street Fighter 6</dd></div>
+        </dl>
+      </div>
+      <section id="question">
+        <h2>Question</h2>
+        <p class="ask">Why do games with the same basic actions fight so differently?</p>
+        <p>Soulslike games and fighting games ask players for similar actions, such as attacking, blocking, dodging, and parrying. Players and designers have precise terms for individual mechanics, but these terms belong to separate communities and rarely explain how mechanics work together to shape gameplay.</p>
+        <p>Academic research tends to focus on individual games or on concepts common to almost all games. Combat systems fall in the gap between the two. A shared vocabulary would let us describe where these systems overlap and how they differ.</p>
+      </section>
+      <section id="framework">
+        <h2>The framework</h2>
+        <figure class="wide"><img src="assets/img/paper/framework.webp" alt="Diagram in three tiers. Rules and mechanics are what designers set directly. Dynamics, which are chains and operational challenge, emerge in play. Aesthetic styles describe how systems feel, on spectrums from fast to slow, reaction to anticipation and tactical to strategic." width="1216" height="1146" loading="lazy"><figcaption>From what designers set, to what emerges in play, to how a system feels.</figcaption></figure>
+        <h3>Moves have a cost</h3>
+        <p>Every move unfolds across startup, active, and recovery frames, alongside windows where another input can cancel it. Those timings determine what each move costs to use. Longer recovery encourages players to wait for openings, while flexible cancels support more aggressive play.</p>
+        <h3>Moves form chains</h3>
+        <p>Players rarely use a move alone. We define four chain types by how they affect the exchange between opponents.</p>
+        <dl class="chains">
+          <div><dt>Offensive</dt><dd>Builds an advantage.</dd></div>
+          <div><dt>Defensive</dt><dd>Ends the opponent’s advantage.</dd></div>
+          <div><dt>Defense into offense</dt><dd>Turns defense into attack.</dd></div>
+          <div><dt>Offense into defense</dt><dd>Covers a failed attack.</dd></div>
+        </dl>
+        <h3>“Depth” is two demands</h3>
+        <p>Discussions of combat depth often blur two demands together. Operational challenge separates them. Complexity depends on how many moves are available and how players can combine them. Precision is how hard it is to execute single moves, chains, and positioning. Dark Souls III asks for careful timing within a limited set of actions, while Devil May Cry 5 offers many more ways to combine moves.</p>
+        <h3>The differences add up to a style</h3>
+        <p>We describe style along three spectrums, from fast to slow, reaction to anticipation, and strategic to tactical. They ask how quickly exchanges follow one another, whether players react to attacks or must predict them, and whether a fight is decided by preparation or by decisions made during it.</p>
+      </section>
+      <section id="worked">
+        <h2>How I worked</h2>
+        <p>The work grew from an analysis I wrote in 2023, which described each action through six variables, including complexity and precision. In 2024 I shifted my focus from isolated moves to exchanges between opponents and proposed the four chain types at the core of the paper.</p>
+        <p>I selected the six games and built the case analyses and style comparisons from frame data, official guides, and developer talks. Over two years and 23 numbered drafts, I replaced formulas and personal observations with documented examples.</p>
+        <p>The hardest part was cutting my own early categories. Four of my original six variables added terms without explaining how an actual fight plays out, so only complexity and precision stayed.</p>
+      </section>
+      <section id="part">
+        <h2>My part</h2>
+        <p>I am the first author. I proposed the concepts, including the four chain types and operational challenge, chose and analyzed the games, and wrote the style comparisons. The research was an independent study at the University of Utah.</p>
+        <p>Professor José P. Zagal shaped the paper’s academic positioning and literature review, insisted that every concept be supported by a source, and guided its revision and submission.</p>
+      </section>
+      <section id="open">
+        <h2>Still open</h2>
+        <p>The paper gives only one example of each chain type and leaves the link between chains and styles open. I want to extend the framework into a combat experience map that traces how specific frame timings, meters, and hit feedback encourage certain chains. I will build playable prototypes to test whether those choices produce the intended combat style.</p>
+        <p>I also wrote a short analysis of one system in detail, <a href="sekiro-posture.html">How Sekiro Uses Posture to Drive Combat</a>.</p>
+      </section>
+<nav class="next" aria-label="Next project"><a href="post-apocalyptic.html"><img src="assets/img/exit.webp" alt="" width="52" height="52" style="object-fit:contain"><span>Next project<strong>Post-Apocalyptic</strong></span></a></nav>
+    </main>
+    <aside class="side" aria-label="Links">
+      <a class="button" href="https://doi.org/10.26503/dl.v2026i3.2805">Read the paper<small>DiGRA Digital Library</small></a>
+      <a class="second" href="sekiro-posture.html">Read the Sekiro analysis</a>
+      <nav class="jump" aria-label="On this page"><p>On this page</p><ol><li><a href="#question">Question</a></li><li><a href="#framework">The framework</a></li><li><a href="#worked">How I worked</a></li><li><a href="#part">My part</a></li><li><a href="#open">Still open</a></li></ol></nav>
+    </aside>
+  </div>
+</body>
+</html>

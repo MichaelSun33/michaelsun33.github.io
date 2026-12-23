@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Sekiro Uses Posture to Drive Combat | Jiayong Sun</title>
+  <meta name="description" content="A short analysis of the Posture system in Sekiro: Shadows Die Twice by Jiayong Sun.">
+  <meta name="author" content="Jiayong Sun">
+  <link rel="canonical" href="https://michaelsun33.github.io/sekiro-posture.html">
+  <meta property="og:title" content="How Sekiro Uses Posture to Drive Combat | Jiayong Sun">
+  <meta property="og:description" content="A short analysis of the Posture system in Sekiro: Shadows Die Twice by Jiayong Sun.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://michaelsun33.github.io/sekiro-posture.html">
+  <meta property="og:image" content="https://michaelsun33.github.io/assets/img/into-it/og.jpg">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body class="plain paper">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="rail">
+      <a class="name" href="index.html">Jiayong Sun</a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" aria-label="Site">
+        <ul>
+          <li><a href="index.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Home</span></a></li>
+          <li><a href="into-it.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Into It</span></a></li>
+          <li><a href="debug-diner.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Debug Diner</span></a></li>
+          <li><a href="combat-paper.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Combat paper</span></a></li>
+          <li><a href="post-apocalyptic.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Post-Apocalyptic</span></a></li>
+        </ul>
+        <ul>
+          <li><a href="about.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>About</span></a></li>
+          <li><a href="resume.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Resume</span></a></li>
+        </ul>
+        <ul>
+          <li><a href="https://github.com/MichaelSun33">GitHub</a></li>
+          <li><a href="mailto:a2710225260@gmail.com">Email</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main">
+      <h1>How Sekiro Uses Posture to Drive Combat</h1>
+      <p>Combat in Sekiro: Shadows Die Twice is built around a small set of actions. The player uses one main sword and relies on basic attacks, guarding, and movement, but every fight requires constant judgment. To me, the combat system aims to pull players into rapid shifts between attack and defense. Many action games reach that speed through large movesets and complex inputs. Sekiro creates a similar pace through its Posture system. Three design decisions around guarded attacks, role-switching signals, and Posture recovery keep these exchanges rewarding, readable, and hard to interrupt.</p>
+      <p>That pace starts with the decision to let blocked attacks make progress. Each fighter has health and a Posture gauge. When an enemy’s Posture gauge fills, the player can deliver a deathblow even if the enemy has health remaining. Attacks build Posture whether they hit cleanly or strike a guard, and a deflection, a guard timed just before impact, builds the attacker’s Posture too. In most action games, an enemy’s block stalls the fight. Sekiro lets players keep pressing a guarding enemy and even make progress while defending.</p>
+      <p>The Genichiro Ashina fight shows why this matters. He blocks most attacks and leaves few openings for health damage, so players would spend most of the fight waiting if health were the only way to win. Because guarded hits build Posture, his frequent blocking invites players to stay close and keep swinging. That decision is what makes a boss built around guarding workable. Players who only chase health openings make little progress. When I first met him, I hung back and waited for safe windows as in other Soulslike games, until he taught me to stay close and press into his guard.</p>
+      <p>Pressing into an enemy’s guard works because the game gives a clear signal for when to switch roles. Sword-wielding humanoid enemies can both block and deflect the player’s attacks. When an enemy deflects, a sharp clang and a burst of sparks mark it, and the enemy immediately counterattacks. That signal tells the player to stop swinging and defend. Genichiro’s follow-up attacks come in a small set of recognizable patterns. As players learn those sequences, they know when to deflect and when to attack again. Both sides trade the initiative in a steady cycle, so players switch roles through rhythm and memory more than reaction.</p>
+      <p>The guard input also keeps that timing forgiving enough to learn during a fight. Blocking and deflecting share one button, and both prevent health loss on standard hits. Pressing just before impact deflects the attack and builds the enemy’s Posture, while pressing too early becomes an ordinary block that builds the player’s own Posture. An early press costs the player an advantage, but it keeps them alive in the exchange to read the next swing. Perilous attacks are the exception. They break through a guard, so a red warning symbol flashes beforehand to call for a jump, dodge, or counter.</p>
+      <p>Posture also recovers over time, and that recovery slows as health falls. Because an enemy’s gauge recovers whenever the exchange pauses, players cannot build Posture through brief hit-and-run attacks. If recovery did not depend on health, direct damage would only be a slower route to the same deathblow. Pulling away lets the player heal and lets their own Posture recover, but every pause gives the enemy time to recover too. An enemy’s health does not recover, but its Posture does whenever the player stops attacking.</p>
+      <p>Against Genichiro, that link between the two gauges changes how each phase develops. Early in a phase, his Posture recovers quickly, so hits that get past his guard and lower his health are the more reliable way to make lasting progress. As his health falls, his Posture recovers more slowly, and sustained attacks and deflections can now fill his gauge. Within each phase, the fight shifts as its two gauges interact, even though Genichiro does not need a new set of moves.</p>
+      <p>Because progress depends so heavily on the Posture gauge, players who struggle with deflection timing have few other ways forward. Even within Sekiro, the Guardian Ape’s first phase shows where that rhythm reaches its limit. The Ape fights like a wild beast and never guards or deflects the player’s attacks, so no deflection spark marks when to switch roles. Players can still deflect its slams to build Posture, but without that signal, the fight becomes closer to a traditional battle over health. They must read its movements, learn its sequences, and wait for openings.</p>
+      <p>That rhythm disappears against the Ape, which shows what Sekiro’s sword duels depend on. The Posture rules create their pace only when the enemy can guard, deflect, and counterattack, and they punish caution whenever a player backs away. What stays with me as a designer is how these decisions change the best use of the same sword swing as a fight unfolds. Through the relationships between a few simple rules, Sekiro shows that an action game can reach both speed and tactical depth on a small moveset.</p>
+      <p><a href="combat-paper.html">Back to the combat paper</a></p>
+    </main>
+  </div>
+</body>
+</html>
