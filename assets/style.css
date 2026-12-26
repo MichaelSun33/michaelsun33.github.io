@@ -83,7 +83,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .work:hover strong { text-decoration: underline; text-decoration-thickness: 2px; }
 
 /* ---------------------------------------------------------- project pages */
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1rem 1.75rem; margin: 1.5rem 0 0; padding: 1.1rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); line-height: 1.4; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem 1.5rem; margin: 1.5rem 0 0; padding: 1.1rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); line-height: 1.4; }
 .facts dt { font-size: .9375rem; color: var(--soft); }
 .facts dd { margin: 0; font-weight: 600; }
 .top + section { padding-top: 2.75rem; }
@@ -239,7 +239,7 @@ th, td { text-align: left; vertical-align: top; padding: .65rem 1.25rem .65rem 0
 
 /* ---------------------------------------------------------- smaller screens */
 @media (max-width: 68rem) {
-  .page { grid-template-columns: 10.5rem minmax(0, 1fr); column-gap: 2.5rem; padding-inline: 1.75rem; }
+  .page { grid-template-columns: 11.75rem minmax(0, 1fr); column-gap: 2rem; padding-inline: 1.5rem; }
   .blocks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 48rem) {
