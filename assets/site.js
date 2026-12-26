@@ -31,7 +31,9 @@ document.querySelectorAll("[data-clip]").forEach((video) => {
       if (video.paused) { delete video.dataset.paused; video.play(); button.textContent = "Pause"; }
       else { video.dataset.paused = "yes"; video.pause(); button.textContent = "Play"; }
     });
-    video.after(button);
+    const box = make("div", { className: "frame" });
+    video.replaceWith(box);
+    box.append(video, button);
   }
   clips.observe(video);
 });

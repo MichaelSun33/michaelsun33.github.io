@@ -100,7 +100,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .duo figure { margin: 0; }
 .tall { max-width: 44rem; }
 .top .wide { margin: 1.75rem 0 0; }
-.clip { position: relative; }
+.frame { position: relative; }
 .clip video { width: 100%; }
 .clip button { position: absolute; right: .5rem; bottom: .5rem; background: rgba(20, 20, 18, .72); color: #fff; border: 0; padding: .25rem .65rem; font-size: .875rem; }
 
