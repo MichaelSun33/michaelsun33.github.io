@@ -15,7 +15,9 @@ This is a plain HTML and CSS site. There is nothing to install and nothing to bu
 | `post-apocalyptic.html` | Tabletop game |
 | `about.html`, `resume.html` | About and resume |
 | `assets/style.css` | All colors, fonts, and layout |
-| `assets/site.js` | Menu button, the switch demo on Into It, and the reading position |
+| `assets/site.js` | Menu button, looping clips, level lists, the spectrums, and the dice |
+| `assets/js/into-it-levels.js`, `assets/js/into-it-play.js` | The two Into It levels that run in the browser. The first file holds the layouts and rules, the second draws them |
+| `assets/js/debug-diner-play.js` | The two Debug Diner levels that run in the browser |
 | `assets/img/`, `assets/video/`, `assets/fonts/` | Images, video, and fonts |
 | `code/into-it/` | Unity scripts shown on the Into It page |
 | `downloads/` | The Windows build of Into It |
@@ -25,7 +27,7 @@ This is a plain HTML and CSS site. There is nothing to install and nothing to bu
 - **Text.** Open the page and edit it directly.
 - **Colors of one project page.** Change the variables in its theme in `style.css` (`.diner`, `.paper`, `.apoc`). Into It uses the colors in `:root`.
 - **Navigation.** The menu is repeated in every HTML file. If you add or rename a page, change it in all of them.
-- **Main button and notes on a project page.** They appear twice in the file, in `.actions` for phones and in `.side` for wide screens. Change both.
+- **Short clips.** They are silent MP4 files in `assets/video/`, about 960 px wide. A `<video data-clip>` plays while it is on screen.
 - **Images.** Use WebP, no wider than about 1700 px. Keep `width`, `height`, and `alt` on every image.
 
 To preview before pushing, run `python -m http.server` in this folder and open http://localhost:8000.
@@ -40,4 +42,4 @@ This repository is public, and deleted files stay in its history. Do not add tra
 
 Into It uses the Low Poly Storage Pack by Broken Vector. Its music is by Osten Yu and Jiayong Sun. Debug Diner was made by a team of six.
 
-Fonts are Archivo, Pixelify Sans, and Michroma (SIL Open Font License), and Special Elite (Apache License 2.0).
+The font is Archivo (SIL Open Font License).

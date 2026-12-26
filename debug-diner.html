@@ -15,6 +15,7 @@
   <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/site.js" defer></script>
+  <script type="module" src="assets/js/debug-diner-play.js"></script>
 </head>
 <body class="project diner">
   <a class="skip" href="#main">Skip to content</a>
@@ -23,73 +24,95 @@
       <a class="name" href="index.html">Jiayong Sun</a>
       <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav id="nav" aria-label="Site">
-        <ul>
-          <li><a href="index.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Home</span></a></li>
-          <li><a href="into-it.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Into It</span></a></li>
-          <li><a href="debug-diner.html" aria-current="page"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Debug Diner</span></a></li>
-          <li><a href="combat-paper.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Combat paper</span></a></li>
-          <li><a href="post-apocalyptic.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Post-Apocalyptic</span></a></li>
+        <p class="group">Digital games</p>
+        <ul aria-label="Digital games">
+          <li><a href="into-it.html">Into It</a></li>
+          <li><a href="debug-diner.html" aria-current="page">Debug Diner</a></li>
         </ul>
-        <ul>
-          <li><a href="about.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>About</span></a></li>
-          <li><a href="resume.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Resume</span></a></li>
+        <p class="group">Tabletop game</p>
+        <ul aria-label="Tabletop game">
+          <li><a href="post-apocalyptic.html">Post-Apocalyptic</a></li>
         </ul>
-        <ul>
-          <li><a href="https://github.com/MichaelSun33">GitHub</a></li>
-          <li><a href="mailto:a2710225260@gmail.com">Email</a></li>
+        <p class="group">Research</p>
+        <ul aria-label="Research">
+          <li><a href="combat-paper.html">Combat System Design</a></li>
+        </ul>
+        <ul class="last">
+          <li><a href="about.html">About</a></li>
         </ul>
       </nav>
     </header>
     <main id="main">
       <div class="top">
         <h1>Debug Diner</h1>
-        <p class="lead">A puzzle game that teaches the basics of programming. Players connect command blocks to guide robot waiters in a spaceship restaurant.</p>
-        <div class="actions">
-      <a class="button" href="https://github.com/miles-ong/debug-diner">See the code on GitHub<small>The team’s repository</small></a>
-        </div>
+        <p class="lead">A puzzle game that teaches the basics of programming. Players connect blocks to guide robot waiters in a spaceship restaurant.</p>
         <dl class="facts">
           <div><dt>Role</dt><dd>Level designer and programmer</dd></div>
-          <div><dt>Team</dt><dd>Six people</dd></div>
+          <div><dt>Team</dt><dd>Six people, course project</dd></div>
           <div><dt>Time</dt><dd>January to April 2026</dd></div>
-          <div><dt>Course</dt><dd>GAMES 3720 Alternative Game Development, University of Utah</dd></div>
           <div><dt>Built with</dt><dd>GameMaker, GML</dd></div>
-          <div><dt>Size</dt><dd>Ten levels</dd></div>
         </dl>
-        <figure class="wide"><img src="assets/img/debug-diner/cover.webp" alt="Title screen of Debug Diner. A pixel art diner sign floats above Earth." width="1280" height="714"></figure>
       </div>
+      <section id="play">
+        <h2>Program a robot</h2>
+        <p>These are two of my levels, redrawn for the browser in the colors of my planning sketches. Add blocks, then run the program. The robot has to stop on the green cell and face the orange table.</p>
+        <div class="program" data-program hidden>
+          <div class="tabs"><button type="button" data-level="1-3">Level 1-3</button><button type="button" data-level="1-4">Level 1-4</button><span data-hint></span></div>
+          <div class="bench">
+            <div class="board" data-board></div>
+            <div class="editor">
+              <div class="palette"><button type="button" data-add="move">Move</button><button type="button" data-add="left">Turn left</button><button type="button" data-add="right">Turn right</button><button type="button" data-add="loop" class="loop">Loop</button></div>
+              <div class="list" data-list></div>
+              <div class="tools"><button class="button" type="button" data-run>Run the program</button><button type="button" data-clear>Clear</button></div>
+              <p data-status role="status"></p>
+            </div>
+          </div>
+        </div>
+        <noscript><p>The playable levels need JavaScript. The pictures below show the game.</p></noscript>
+      </section>
       <section id="question">
         <h2>Question</h2>
         <p class="ask">Can someone who has never programmed learn loops by guiding a robot waiter?</p>
-        <p>The course asked for a game with educational value. We chose to teach basic programming to players with no coding experience. My job was to turn each concept into routes, obstacles, and puzzles.</p>
-        <p>I enjoyed this because a level needed to do more than present an interesting problem. It also had to help players understand something new.</p>
+        <p>The course asked for a game with educational value, and we chose basic programming for players with no coding experience. My job was to turn each concept into routes, obstacles, and puzzles.</p>
       </section>
-      <section id="rule">
-        <h2>The rule</h2>
-        <p>Every table needs at least one robot stopped beside it and facing it, and robots must not collide. Players pick a robot, connect blocks such as Move, Turn, and Loop, run the program, watch what happens, and try again. Yellow bonus goals ask for a certain block or a shorter program.</p>
+      <section id="game">
+        <h2>The game</h2>
         <figure class="wide"><img src="assets/img/debug-diner/loop.webp" alt="A level on the left and its block program on the right. A loop repeats one Move block." width="1280" height="720" loading="lazy"><figcaption>The restaurant is on the left. The program for the selected robot is on the right.</figcaption></figure>
       </section>
       <section id="levels">
-        <h2>The levels</h2>
-        <p>I designed 15 levels, and ten are in the final game. Each one has its own learning goal. My planning sketch is on the left and the level in the game is beside it. In the sketches blue is a robot’s start, green is its goal, and orange is furniture.</p>
-        <ol class="steps">
-          <li><img src="assets/img/debug-diner/level-1-1-sketch.webp" alt="Planning sketch of level 1-1" width="360" height="341" loading="lazy"><img src="assets/img/debug-diner/level-1-1-game.webp" alt="Level 1-1 in the game" width="520" height="520" loading="lazy"><div><h3>1-1 Commands in order</h3><p>The robot and the table share a straight line, and only Move is available. Players set the distance by adding or removing blocks.</p></div></li>
-          <li><img src="assets/img/debug-diner/level-1-2-sketch.webp" alt="Planning sketch of level 1-2" width="360" height="341" loading="lazy"><img src="assets/img/debug-diner/level-1-2-game.webp" alt="Level 1-2 in the game" width="520" height="520" loading="lazy"><div><h3>1-2 Turning</h3><p>Offset tables and counters break the straight line. Players combine moving and turning, and check which way the robot faces at the end.</p></div></li>
-          <li><img src="assets/img/debug-diner/level-1-3-sketch.webp" alt="Planning sketch of level 1-3" width="360" height="341" loading="lazy"><img src="assets/img/debug-diner/level-1-3-game.webp" alt="Level 1-3 in the game" width="520" height="520" loading="lazy"><div><h3>1-3 Loops</h3><p>A five-cell straight line makes the repetition obvious before Loop appears. Players can compare a row of Move blocks with one loop.</p></div></li>
-          <li><img src="assets/img/debug-diner/level-1-4-sketch.webp" alt="Planning sketch of level 1-4" width="360" height="341" loading="lazy"><img src="assets/img/debug-diner/level-1-4-game.webp" alt="Level 1-4 in the game" width="520" height="520" loading="lazy"><div><h3>1-4 Loops with several commands</h3><p>Counters block the direct route. The detour repeats one pattern, turn right and move forward two cells, so one loop covers the whole path.</p></div></li>
-          <li><img src="assets/img/debug-diner/level-2-1-sketch.webp" alt="Planning sketch of level 2-1" width="360" height="341" loading="lazy"><img src="assets/img/debug-diner/level-2-1-game.webp" alt="Level 2-1 in the game" width="520" height="520" loading="lazy"><div><h3>2-1 Functions</h3><p>Two robots have routes of equal length. Players define the forward steps once and have both robots call them.</p></div></li>
-          <li><img src="assets/img/debug-diner/level-2-2-sketch.webp" alt="Planning sketch of level 2-2" width="360" height="341" loading="lazy"><img src="assets/img/debug-diner/level-2-2-game.webp" alt="Level 2-2 in the game" width="520" height="520" loading="lazy"><div><h3>2-2 Timing</h3><p>Two routes cross in a corridor, so programs that work alone collide when they run together. Adding Wait lets the robots pass one after the other.</p></div></li>
-          <li><img src="assets/img/debug-diner/level-2-3-sketch.webp" alt="Planning sketch of level 2-3" width="360" height="341" loading="lazy"><img src="assets/img/debug-diner/level-2-3-game.webp" alt="Level 2-3 in the game" width="520" height="520" loading="lazy"><div><h3>2-3 Reading a program</h3><p>A robot at the exit already has a program that keeps it turning in place. Players have to read it, fix it, and clear the way.</p></div></li>
-          <li><img src="assets/img/debug-diner/level-3-1-sketch.webp" alt="Planning sketch of level 3-1" width="360" height="341" loading="lazy"><img src="assets/img/debug-diner/level-3-1-game.webp" alt="Level 3-1 in the game" width="520" height="520" loading="lazy"><div><h3>3-1 Conditions</h3><p>Chairs mark the turning points. Inside a loop, the robot turns left if a chair is ahead and moves forward otherwise.</p></div></li>
-          <li><img src="assets/img/debug-diner/level-3-2-sketch.webp" alt="Planning sketch of level 3-2" width="360" height="341" loading="lazy"><img src="assets/img/debug-diner/level-3-2-game.webp" alt="Level 3-2 in the game" width="520" height="520" loading="lazy"><div><h3>3-2 Conditions and facing</h3><p>The table can only be approached from below, so players check where the robot stops and which way it faces.</p></div></li>
-          <li><img src="assets/img/debug-diner/level-3-3-sketch.webp" alt="Planning sketch of level 3-3" width="360" height="341" loading="lazy"><img src="assets/img/debug-diner/level-3-3-game.webp" alt="Level 3-3 in the game" width="520" height="520" loading="lazy"><div><h3>3-3 Debugging with two robots</h3><p>A preset robot blocks a one-cell exit. Players change its program first, then send the main robot through.</p></div></li>
-        </ol>
+        <h2>One idea per level</h2>
+        <p>I designed 15 levels, and ten are in the final game. Pick one to compare my sketch with the game.</p>
+        <ul class="panels sketches" data-picker="Level" data-start="1-3">
+          <li data-tab="1-1"><figure><img src="assets/img/debug-diner/level-1-1-sketch.webp" alt="Planning sketch of level 1-1" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-1-1-game.webp" alt="Level 1-1 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>1-1. Commands in order</b> Only Move is available. Players set the distance by adding or removing blocks.</p></li>
+          <li data-tab="1-2"><figure><img src="assets/img/debug-diner/level-1-2-sketch.webp" alt="Planning sketch of level 1-2" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-1-2-game.webp" alt="Level 1-2 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>1-2. Turning</b> Tables and counters break the straight line, so players combine moving and turning.</p></li>
+          <li data-tab="1-3"><figure><img src="assets/img/debug-diner/level-1-3-sketch.webp" alt="Planning sketch of level 1-3" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-1-3-game.webp" alt="Level 1-3 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>1-3. Loops</b> Five cells in a straight line make the repetition obvious before Loop appears.</p></li>
+          <li data-tab="1-4"><figure><img src="assets/img/debug-diner/level-1-4-sketch.webp" alt="Planning sketch of level 1-4" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-1-4-game.webp" alt="Level 1-4 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>1-4. Loops with several commands</b> The detour repeats one pattern, so one loop covers the whole path.</p></li>
+          <li data-tab="2-1"><figure><img src="assets/img/debug-diner/level-2-1-sketch.webp" alt="Planning sketch of level 2-1" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-2-1-game.webp" alt="Level 2-1 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>2-1. Functions</b> Two robots have routes of equal length. Players define the steps once and both robots call them.</p></li>
+          <li data-tab="2-2"><figure><img src="assets/img/debug-diner/level-2-2-sketch.webp" alt="Planning sketch of level 2-2" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-2-2-game.webp" alt="Level 2-2 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>2-2. Timing</b> Two routes cross in a corridor. Adding Wait lets the robots pass one after the other.</p></li>
+          <li data-tab="2-3"><figure><img src="assets/img/debug-diner/level-2-3-sketch.webp" alt="Planning sketch of level 2-3" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-2-3-game.webp" alt="Level 2-3 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>2-3. Reading a program</b> A robot at the exit already has a program that keeps it turning. Players read it and fix it.</p></li>
+          <li data-tab="3-1"><figure><img src="assets/img/debug-diner/level-3-1-sketch.webp" alt="Planning sketch of level 3-1" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-3-1-game.webp" alt="Level 3-1 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>3-1. Conditions</b> Chairs mark the turning points. The robot turns left if a chair is ahead and moves forward otherwise.</p></li>
+          <li data-tab="3-2"><figure><img src="assets/img/debug-diner/level-3-2-sketch.webp" alt="Planning sketch of level 3-2" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-3-2-game.webp" alt="Level 3-2 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>3-2. Conditions and facing</b> The table can only be reached from below, so players check which way the robot faces.</p></li>
+          <li data-tab="3-3"><figure><img src="assets/img/debug-diner/level-3-3-sketch.webp" alt="Planning sketch of level 3-3" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-3-3-game.webp" alt="Level 3-3 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>3-3. Debugging with two robots</b> A preset robot blocks the exit. Players change its program first, then send the main robot through.</p></li>
+        </ul>
       </section>
       <section id="built">
-        <h2>How it is built</h2>
-        <p>I programmed the dialogue system, the first-level tutorial, and a tooltip component in GML.</p>
-        <h3>Dialogue that waits for the player</h3>
-        <p>The first click completes the text that has not appeared yet. The second click closes the box, restores the previous game state and sends a signal. The tutorial listens for that signal, so it can pause, wait for the player to click a robot or connect a block, and then go on.</p>
-        <figure class="code"><figcaption>obj_DialogueBox, Step_0.gml</figcaption><pre tabindex="0"><code><span class="k">if</span>(global.gameState != GameState.EVENT) <span class="k">exit</span>;
+        <h2>What I programmed</h2>
+        <div class="split">
+          <div class="media"><img src="assets/img/debug-diner/dialogue.webp" alt="A green alien explains the bonus goals in a dialogue box over the level" width="1280" height="720" loading="lazy"></div>
+          <div class="text">
+            <h3>Dialogue that waits for the player</h3>
+            <p>The first click completes the line. The second closes the box and sends a signal. The tutorial listens for that signal, so it can pause until the player clicks a robot or connects a block.</p>
+          </div>
+        </div>
+        <div class="split flip">
+          <div class="media"><img src="assets/img/debug-diner/tutorial.webp" alt="The tutorial highlights a robot with a yellow pulse and an arrow" width="1280" height="720" loading="lazy"></div>
+          <div class="text">
+            <h3>Pointing at the right thing</h3>
+            <p>Highlighted objects pulse yellow and get a floating arrow, which finds its place from the size of the sprite. I also wrote a tooltip component. It is finished but not yet connected to a screen.</p>
+          </div>
+        </div>
+        <details><summary>See the dialogue code in GML</summary>
+<figure class="code"><figcaption>obj_DialogueBox, Step_0.gml</figcaption><pre tabindex="0"><code><span class="k">if</span>(global.gameState != GameState.EVENT) <span class="k">exit</span>;
 
 <span class="k">if</span>(mouse_check_button_released(mb_left)) {
     <span class="k">if</span>(charIndex &lt;= string_length(text)) {
@@ -102,19 +125,8 @@
         obj_EventController.FireSignal(EventSignal.DIALOGUEFINISHED);
         instance_destroy();
     }
-}</code></pre></figure>
-        <figure class="wide"><img src="assets/img/debug-diner/dialogue.webp" alt="A green alien explains the bonus goals in a dialogue box over the level" width="1280" height="720" loading="lazy"><figcaption>The same dialogue component takes the text, portrait, side, color, font, and speed for each line.</figcaption></figure>
-        <h3>Pointing at the right thing</h3>
-        <p>Highlighted objects pulse yellow and get a floating arrow. The arrow finds its place from the sprite’s height and scale, and a sine function moves it up and down.</p>
-        <figure class="code"><figcaption>obj_Entity, Create_0.gml</figcaption><pre tabindex="0"><code><span class="k">function</span> DrawHighlightArrow() {
-    <span class="k">var</span> halfH = (sprite_height * 0.5) * image_yscale;
-    <span class="k">var</span> bounce = sin(current_time / 300) * 4;
-    <span class="k">var</span> arrowY = y - halfH - 8 + bounce;
-    draw_sprite(spr_HighlightArrow, 0, x, arrowY);
-}</code></pre></figure>
-        <h3>Tooltips</h3>
-        <p>The tooltip takes a title and a body, measures the text, sizes its own box, and moves to the other side of the mouse when it runs out of room. The component is finished. It is not yet connected to specific screens.</p>
-        <p>The full project is in <a href="https://github.com/miles-ong/debug-diner">the team’s repository on GitHub</a>.</p>
+}</code></pre></figure><p>The full project is in <a href="https://github.com/miles-ong/debug-diner">the team’s repository on GitHub</a>.</p>
+        </details>
       </section>
       <section id="part">
         <h2>My part</h2>
@@ -122,15 +134,10 @@
       </section>
       <section id="learned">
         <h2>What I took from it</h2>
-        <p>One of our most important discussions was about the order of the concepts. Miles, who was responsible for programming, understood how they built on one another. I focused on how players would meet them in play.</p>
-        <p>I made several level drafts for each learning goal, and Miles used the drafts to decide the teaching sequence. Having concrete levels to discuss helped us understand each other’s ideas and make decisions together. The collaboration worked because we understood our responsibilities and trusted one another’s judgment.</p>
+        <p>Miles, who was responsible for programming, understood how the concepts built on one another. I focused on how players would meet them in play. I drafted several levels for each goal, and he used the drafts to decide the teaching order. Having concrete levels to discuss helped us make decisions together.</p>
       </section>
-<nav class="next" aria-label="Next project"><a href="combat-paper.html"><img src="assets/img/exit.webp" alt="" width="52" height="52" style="object-fit:contain"><span>Next project<strong>Combat System Design for Action Games</strong></span></a></nav>
+      <nav class="next" aria-label="Next project"><a href="post-apocalyptic.html">Next project<strong>Post-Apocalyptic</strong></a></nav>
     </main>
-    <aside class="side" aria-label="Links">
-      <a class="button" href="https://github.com/miles-ong/debug-diner">See the code on GitHub<small>The team’s repository</small></a>
-      <nav class="jump" aria-label="On this page"><p>On this page</p><ol><li><a href="#question">Question</a></li><li><a href="#rule">The rule</a></li><li><a href="#levels">The levels</a></li><li><a href="#built">How it is built</a></li><li><a href="#part">My part</a></li><li><a href="#learned">What I took from it</a></li></ol></nav>
-    </aside>
   </div>
 </body>
 </html>

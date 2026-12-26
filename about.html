@@ -23,28 +23,30 @@
       <a class="name" href="index.html">Jiayong Sun</a>
       <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
       <nav id="nav" aria-label="Site">
-        <ul>
-          <li><a href="index.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Home</span></a></li>
-          <li><a href="into-it.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Into It</span></a></li>
-          <li><a href="debug-diner.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Debug Diner</span></a></li>
-          <li><a href="combat-paper.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Combat paper</span></a></li>
-          <li><a href="post-apocalyptic.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Post-Apocalyptic</span></a></li>
+        <p class="group">Digital games</p>
+        <ul aria-label="Digital games">
+          <li><a href="into-it.html">Into It</a></li>
+          <li><a href="debug-diner.html">Debug Diner</a></li>
         </ul>
-        <ul>
-          <li><a href="about.html" aria-current="page"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>About</span></a></li>
-          <li><a href="resume.html"><svg class="cube" viewBox="0 0 24 24" aria-hidden="true"><path class="shell" d="M12 2 20.7 7v10L12 22 3.3 17V7z"/><path class="back" d="M12 2v10M3.3 17 12 12l8.7 5"/><path class="front" d="M3.3 7 12 12l8.7-5M12 12v10"/></svg><span>Resume</span></a></li>
+        <p class="group">Tabletop game</p>
+        <ul aria-label="Tabletop game">
+          <li><a href="post-apocalyptic.html">Post-Apocalyptic</a></li>
         </ul>
-        <ul>
-          <li><a href="https://github.com/MichaelSun33">GitHub</a></li>
-          <li><a href="mailto:a2710225260@gmail.com">Email</a></li>
+        <p class="group">Research</p>
+        <ul aria-label="Research">
+          <li><a href="combat-paper.html">Combat System Design</a></li>
+        </ul>
+        <ul class="last">
+          <li><a href="about.html" aria-current="page">About</a></li>
         </ul>
       </nav>
     </header>
     <main id="main">
       <h1>About</h1>
       <p class="lead">I’m Jiayong Sun. You can call me Michael.</p>
-      <p>Jonathan Blow’s The Witness is my favorite example of a game that does a lot with a few mechanics. All of its puzzles use the same action, drawing a line across a panel, and the game never states a rule in words. By the end of a row of panels I can state the rule myself, though the game never has. I call that feeling learning through solving, and I try to design the same way.</p>
-      <p>Combat is where I first studied how rules shape what players feel. Once I understand a small set of moves, I can keep finding things to do with them that the game never showed me.</p>
+      <p>Jonathan Blow’s The Witness is my favorite example of a game that does a lot with a few mechanics. Every puzzle uses the same action, and the game never states a rule in words. By the end of a row of panels, I can state the rule myself. I call that feeling learning through solving, and I try to design the same way.</p>
+      <p>Combat is where I first studied how rules shape what players feel.</p>
+      <p class="actions"><a class="second" href="resume.html">Resume</a> <a class="second" href="mailto:a2710225260@gmail.com">Email</a> <a class="second" href="https://github.com/MichaelSun33">GitHub</a></p>
 
       <h2>In development</h2>
       <p>Arcane Samurai is a boss-focused action-adventure game I am making with a team of four. I am its lead designer and assistant programmer. The player carries two blades matched to different kinds of enemy attacks, so defending means deciding both whether to parry and which blade to use. We have a prototype, and it is not ready to show yet.</p>
@@ -52,12 +54,9 @@
       <h2>Studio experience</h2>
       <p>I have had two internships in combat design. The work is internal to each studio, so there are no images of it here.</p>
       <div class="entry"><h3>Tencent Games, Morefun Studios</h3><p class="when">Naruto Mobile, May to September 2026</p>
-      <p>I designed and implemented a combat level and its boss, with five basic attack strings and four abilities, in the team’s own combat editor. I adjusted hit feedback and animation timing with two programmers and an artist.</p></div>
+      <p>I designed and implemented a combat level and its boss, with five basic attack strings and four abilities.</p></div>
       <div class="entry"><h3>Kuro Games</h3><p class="when">Wuthering Waves, July to September 2025</p>
-      <p>I designed three undead enemy prototypes and their AI state machines. I tuned combat feel with three programmers over three playtest rounds and refined 15 animation sequences with an artist.</p></div>
-
-      <h2>Contact</h2>
-      <p>Email me at <a href="mailto:a2710225260@gmail.com">a2710225260@gmail.com</a>. I am also on <a href="https://github.com/MichaelSun33">GitHub</a>, and my <a href="resume.html">resume</a> is on this site.</p>
+      <p>I designed three undead enemy prototypes and their AI state machines, and tuned combat feel over three playtest rounds.</p></div>
     </main>
   </div>
 </body>
