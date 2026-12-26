@@ -210,16 +210,26 @@ th, td { text-align: left; vertical-align: top; padding: .65rem 1.25rem .65rem 0
 .reasons b { display: block; font-size: 1.1875rem; }
 
 /* ------------------------------------------------------------ tabletop game */
+/* This clip has captions along its bottom edge, so its button goes to the top. */
+.apoc .frame button { top: .5rem; bottom: auto; }
 .turn { margin: 1.5rem 0; padding: 1.25rem; background: var(--panel); }
-.turn .tabs { gap: .75rem 1.5rem; }
-.turn .tabs span { margin: 0; }
-.turn .tabs span button { padding: .1rem .55rem; }
-.hand { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; list-style: none; margin: 1.25rem 0; padding: 0; }
-.hand button { width: 100%; height: 100%; display: grid; justify-items: center; align-content: start; gap: .6rem; padding: .9rem .6rem; background: var(--ground); border: 2px solid transparent; line-height: 1.35; font-size: .9875rem; }
-.hand button:hover { border-color: var(--action); }
-.hand svg { width: 3.5rem; height: 3.5rem; }
-.hand .job { background: transparent; border-color: var(--line); }
-.turn > p { margin: 0; font-weight: 600; min-height: 1.6em; max-width: none; }
+.turn .table { display: grid; grid-template-columns: 12.5rem 1fr; gap: 1.25rem; align-items: center; }
+.turn .table p { font-size: 1.1875rem; line-height: 1.4; font-weight: 600; max-width: 34ch; }
+.hand { list-style: none; margin: 1.25rem 0 0; padding: 0; }
+.hand li { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: .9rem; align-items: center; padding: .6rem 0; border-top: 1px solid var(--line); }
+.hand svg { width: 3.25rem; height: 3.25rem; }
+.uses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.uses button { min-height: 3.25rem; padding: .45rem .75rem; text-align: left; line-height: 1.3; font-size: 1rem; background: var(--ground); border: 2px solid transparent; }
+.uses button:hover:not(:disabled) { border-color: var(--action); }
+.uses button:disabled { background: none; border: 1px dashed var(--line); color: var(--soft); cursor: default; }
+.uses [aria-pressed="true"] { background: var(--action); color: var(--on-action); font-weight: 650; }
+.set .uses [aria-pressed="false"]:not(:disabled) { background: none; border: 1px solid var(--line); }
+.numbers { grid-template-columns: repeat(5, minmax(0, 1fr)) 2fr; }
+.numbers button { text-align: center; }
+.tally { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 1rem 0; border-block: 1px solid var(--line); }
+.tally dt { font-size: .9375rem; color: var(--soft); }
+.tally dd { margin: 0; font-size: 1.1875rem; line-height: 1.3; font-weight: 700; }
+.turn > p { margin: 1rem 0 0; font-size: 1.1875rem; font-weight: 650; min-height: 1.6em; max-width: none; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
 .chart { background: #f2eadc; color: #2a1c17; padding: 1.25rem 1.25rem .75rem; }
 .chart svg { width: 100%; height: auto; }
@@ -264,9 +274,15 @@ th, td { text-align: left; vertical-align: top; padding: .65rem 1.25rem .65rem 0
   .sketches li { gap: 0 .75rem; }
   .axis { grid-template-columns: 1fr 1fr; grid-template-areas: "a b" "l l"; gap: .9rem 0; padding-bottom: 3.25rem; }
   .axis li { white-space: normal; width: 6rem; font-size: .9375rem; }
-  .hand { grid-template-columns: minmax(0, 1fr); }
-  .hand button { grid-template-columns: 3rem 1fr; justify-items: start; align-items: center; text-align: left; padding: .6rem; }
-  .hand svg { width: 3rem; height: 3rem; }
+  .turn { padding: 1rem; }
+  .turn .table { grid-template-columns: 7.5rem 1fr; gap: 1rem; }
+  .hand li { align-items: start; }
+  .uses { grid-template-columns: minmax(0, 1fr); }
+  .uses button { min-height: 2.75rem; }
+  .numbers { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .numbers :last-child { grid-column: 1 / -1; }
+  .tally { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tally :nth-child(2) { order: 1; grid-column: 1 / -1; }
 }
 @media (max-width: 30rem) { .duo { grid-template-columns: minmax(0, 1fr); } .blocks { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .board .smooth { transition: none; } }

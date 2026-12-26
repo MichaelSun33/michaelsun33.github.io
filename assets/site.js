@@ -89,45 +89,84 @@ document.querySelectorAll("[data-spectrums]").forEach((box) => {
   pick("dmc");
 });
 
-// 6. One day of the tabletop game.
+// 6. One day of the tabletop game. Every die is spent on exactly one of the options printed for its face.
 document.querySelectorAll("[data-turn]").forEach((box) => {
-  const demand = box.dataset.demand.split(",").map(Number);
-  const damage = box.dataset.damage.split(",").map(Number);
-  const gain = { 1: 5, 2: 2, 3: 3, 4: 3, 5: 4, 6: 5 };
-  const job = {
-    1: "Wildcard. Becomes any number.", 2: "Repairs 1 shield.", 3: "Deals 1 damage to an event.",
-    4: "Stops one event for this turn.", 5: "Looks at the top 6 effect cards and reorders 3.", 6: "Copies an effect card.",
+  const need = Number(box.dataset.demand), late = Number(box.dataset.damage);
+  const life = Number(box.dataset.life), bite = Number(box.dataset.bite), cap = 30;
+  // The options as they are printed on the board. "pair" names the die that has to be used with this one.
+  const options = {
+    1: [{ id: "any", text: "Turn it into any number" }, { gain: 5 }],
+    2: [{ shield: 1, text: "Repair 1 shield" }, { gain: 2 }, { gain: 6, pair: 3 }],
+    3: [{ hit: 1, text: "Attack for 1 damage" }, { gain: 3 }, { gain: 6, pair: 2 }],
+    4: [{ stop: 1, text: "Stop one event this turn" }, { gain: 3 }, { gain: 8, pair: 2 }],
+    5: [{ text: "Look at the top 6 effect cards and reorder 3" }, { gain: 4 }],
+    6: [{ text: "Copy an effect card" }, { burn: 1, text: "Lose this die for good and trigger the others again" }, { gain: 5 }],
   };
+  Object.values(options).flat().forEach((o) => { o.text ||= o.pair ? `With a ${o.pair}, get ${o.gain} resources` : `Get ${o.gain} resources`; });
   const pips = { 1: [[2, 2]], 2: [[1, 1], [3, 3]], 3: [[1, 1], [2, 2], [3, 3]], 4: [[1, 1], [3, 1], [1, 3], [3, 3]], 5: [[1, 1], [3, 1], [2, 2], [1, 3], [3, 3]], 6: [[1, 1], [3, 1], [1, 2], [3, 2], [1, 3], [3, 3]] };
   const face = (n) => `<svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="10" fill="#4b2b2c"/>${pips[n].map(([x, y]) => `<circle cx="${x * 14}" cy="${y * 14}" r="4.6" fill="#f2eadc"/>`).join("")}</svg>`;
   const hand = box.querySelector("[data-hand]"), status = box.querySelector("[data-status]");
-  let day = 1, dice = [];
+  const show = (name, text) => { box.querySelector(`[data-${name}]`).textContent = text; };
+  let dice = [];
 
-  const total = () => {
-    const count = (n) => dice.filter((d) => d.pays && d.face === n).length;
-    const plain = dice.reduce((sum, d) => sum + (d.pays ? gain[d.face] : 0), 0);
-    // A 2 repairs and earns more next to a 4 (8 together) or a 3 (6 together).
-    const withFour = Math.min(count(2), count(4));
-    const withThree = Math.min(count(2) - withFour, count(3));
-    return { plain, bonus: withFour * 3 + withThree };
+  // A die is free again when its choice is cleared, and so is the die it was paired with.
+  const clear = (d) => { if (d.mate) { d.mate.mate = null; d.mate.use = null; d.mate.helps = false; } d.mate = null; d.use = null; d.helps = false; };
+  // A pair takes a die that has no job yet. A die that already has one is never taken away from it.
+  const partner = (d, n) => dice.find((o) => o !== d && o.face === n && !o.use && !o.helps && !o.asking);
+  const choose = (d, o) => {
+    const again = d.use === o;
+    clear(d);
+    if (again) return;
+    if (o.id === "any") { d.asking = true; return; }
+    if (o.pair) { const m = partner(d, o.pair); if (!m) return; d.mate = m; m.mate = d; m.helps = true; }
+    d.use = o;
   };
-  const draw = () => {
-    hand.replaceChildren(...dice.map((d) => {
-      const button = make("button", { type: "button", className: d.pays ? "" : "job" });
-      button.innerHTML = `${face(d.face)}<span>${d.pays ? `Makes ${gain[d.face]} resources.` : job[d.face]}</span>`;
-      button.setAttribute("aria-label", `Die showing ${d.face}. ${d.pays ? `Makes ${gain[d.face]} resources.` : job[d.face]} Press to change its job.`);
-      button.addEventListener("click", () => { const i = dice.indexOf(d); d.pays = !d.pays; draw(); hand.children[i].firstChild.focus(); });
-      return make("li", {}, button);
+
+  const tally = () => {
+    const used = dice.map((d) => d.use).filter(Boolean);
+    const times = 1 + used.filter((o) => o.burn).length;
+    const sum = (key) => used.reduce((n, o) => n + (o[key] || 0), 0) * times;
+    return { made: Math.min(cap, sum("gain")), shield: sum("shield"), hit: sum("hit"), stopped: sum("stop") > 0 };
+  };
+  const draw = (focus) => {
+    hand.replaceChildren(...dice.map((d, row) => {
+      const list = make("div", { className: "uses" });
+      const add = (text, on, press, off) => {
+        const b = make("button", { type: "button", textContent: text, disabled: !!off });
+        b.setAttribute("aria-pressed", String(!!on));
+        b.addEventListener("click", () => { press(); draw([row, [...list.children].indexOf(b)]); });
+        list.append(b);
+      };
+      if (d.asking) {
+        list.classList.add("numbers");
+        [2, 3, 4, 5, 6].forEach((n) => { add(String(n), false, () => { d.asking = false; d.face = n; d.wild = true; }); list.lastChild.setAttribute("aria-label", `Turn it into a ${n}`); });
+        add("Keep the 1", false, () => { d.asking = false; });
+      } else if (d.helps) {
+        add(`Used with the ${d.mate.face}`, true, () => clear(d));
+      } else {
+        options[d.face].forEach((o) => add(o.text, d.use === o, () => choose(d, o), o.pair && d.use !== o && !partner(d, o.pair)));
+        if (d.wild) add("Back to 1", false, () => { clear(d); d.face = 1; d.wild = false; });
+      }
+      list.setAttribute("role", "group");
+      list.setAttribute("aria-label", `Die ${row + 1} shows ${d.face}. Choose one.`);
+      const li = make("li", { className: d.use || d.helps ? "set" : "" });
+      li.innerHTML = face(d.face);
+      li.append(list);
+      return li;
     }));
-    const need = demand[day - 1], { plain, bonus } = total(), made = plain + bonus;
-    box.querySelector("[data-today]").textContent = day;
-    box.querySelector("[data-need]").textContent = need;
-    status.textContent = `You make ${made}${bonus ? `, with ${bonus} from pairing a 2 with a 3 or a 4` : ""}. ` +
-      (made >= need ? "That covers the day." : `You are ${need - made} short, so you take ${damage[day - 1]} damage.`);
+    if (focus) { const all = hand.children[focus[0]].querySelectorAll("button"); (all[focus[1]] || all[0]).focus({ preventScroll: true }); }
+
+    const { made, shield, hit, stopped } = tally(), left = dice.filter((d) => !d.use && !d.helps).length;
+    show("made", `${made} of ${need}`);
+    show("event", `${life - hit} life, ${stopped ? "stopped this turn" : `hits you for ${bite}`}`);
+    show("shield", shield ? `+${shield}` : "None");
+    status.textContent = left === 5 ? "Choose one job for each die."
+      : left ? `${left} ${left === 1 ? "die" : "dice"} left to use.`
+      : made >= need ? `The day is paid${made > need ? `, with ${made - need} left to spend on cards` : ""}.`
+      : `You are ${need - made} short of the day’s demand, which costs you ${late} damage.`;
   };
-  const roll = () => { dice = Array.from({ length: 5 }, () => ({ face: 1 + Math.floor(Math.random() * 6), pays: true })); draw(); };
+  const roll = () => { dice = Array.from({ length: 5 }, () => ({ face: 1 + Math.floor(Math.random() * 6) })).sort((a, b) => a.face - b.face); draw(); };
   box.querySelector("[data-roll]").addEventListener("click", roll);
-  box.querySelectorAll("[data-day]").forEach((b) => b.addEventListener("click", () => { day = Math.min(14, Math.max(1, day + Number(b.dataset.day))); draw(); }));
   roll();
   box.hidden = false;
 });
