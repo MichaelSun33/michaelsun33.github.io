@@ -1,5 +1,5 @@
 // Draws and runs the playable Into It levels on a canvas.
-import { LEVELS, start, step, trapped, inside, finished } from "./into-it-levels.js";
+import { LEVELS, start, step, trapped, inside, finished } from "./into-it-levels.js?v=4";
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
