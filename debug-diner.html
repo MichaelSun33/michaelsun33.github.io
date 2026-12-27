@@ -36,6 +36,7 @@
         <p class="group">Research</p>
         <ul aria-label="Research">
           <li><a href="combat-paper.html">Combat System Design</a></li>
+          <li><a href="sekiro-posture.html">Sekiro Analysis</a></li>
         </ul>
         <ul class="last">
           <li><a href="about.html">About</a></li>
@@ -45,7 +46,7 @@
     <main id="main">
       <div class="top">
         <h1>Debug Diner</h1>
-        <p class="lead">A puzzle game that teaches the basics of programming. Players connect blocks to guide robot waiters in a spaceship restaurant.</p>
+        <p class="lead">A puzzle game that teaches the basics of programming. You connect blocks to guide robot waiters through a spaceship restaurant.</p>
         <dl class="facts">
           <div><dt>Role</dt><dd>Level designer and programmer</dd></div>
           <div><dt>Team</dt><dd>Six people, course project</dd></div>
@@ -69,30 +70,37 @@
           </div>
         </div>
         <noscript><p>The playable levels need JavaScript. The pictures below show the game.</p></noscript>
+        <p class="actions"><a class="button" href="downloads/DebugDiner-Windows.zip">Download the full game for Windows (3.5 MB)</a> <a class="second" href="#video">Watch the trailer</a></p>
+        <details><summary>How to open the Windows game</summary>
+        <p>Unzip the file and open Debug Diner.exe. If Windows shows a warning, choose More info, then Run anyway.</p>
+        </details>
       </section>
-      <section id="question">
-        <h2>Question</h2>
-        <p class="ask">Can someone who has never programmed learn loops by guiding a robot waiter?</p>
-        <p>The course asked for a game with educational value, and we chose basic programming for players with no coding experience. My job was to turn each concept into routes, obstacles, and puzzles.</p>
+      <section id="audience">
+        <h2>Made for people who have never coded</h2>
+        <p>You need no coding experience to play. Each level takes one idea from programming, such as a loop or a condition, and asks you to guide a robot with it. We made the game for a course that asked for something educational. My job was to turn each idea into routes, obstacles, and puzzles.</p>
       </section>
       <section id="game">
-        <h2>The game</h2>
-        <figure class="wide"><img src="assets/img/debug-diner/loop.webp" alt="A level on the left and its block program on the right. A loop repeats one Move block." width="1280" height="720" loading="lazy"><figcaption>The restaurant is on the left. The program for the selected robot is on the right.</figcaption></figure>
+        <h2>How you play</h2>
+        <figure class="wide"><img src="assets/img/debug-diner/loop.webp" alt="A level on the left and its block program on the right. A loop repeats one Move block." width="1280" height="720" loading="lazy"><figcaption>The restaurant is on the left. You build the program for the selected robot on the right.</figcaption></figure>
+      </section>
+      <section id="video">
+        <h2>The trailer</h2>
+        <figure><a class="tube" href="https://www.youtube.com/watch?v=9LsnFslDmvY" data-youtube="9LsnFslDmvY" data-title="Debug Diner trailer"><img src="assets/img/debug-diner/cover.webp" alt="Title screen of Debug Diner, a pixel art diner sign above Earth" width="1280" height="714" loading="lazy"><span>Play the trailer</span></a><figcaption>Made by the team. Plays from YouTube.</figcaption></figure>
       </section>
       <section id="levels">
         <h2>One idea per level</h2>
         <p>I designed 15 levels, and ten are in the final game. Pick one to compare my sketch with the game.</p>
         <ul class="panels sketches" data-picker="Level" data-start="1-3">
-          <li data-tab="1-1"><figure><img src="assets/img/debug-diner/level-1-1-sketch.webp" alt="Planning sketch of level 1-1" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-1-1-game.webp" alt="Level 1-1 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>1-1. Commands in order</b> Only Move is available. Players set the distance by adding or removing blocks.</p></li>
-          <li data-tab="1-2"><figure><img src="assets/img/debug-diner/level-1-2-sketch.webp" alt="Planning sketch of level 1-2" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-1-2-game.webp" alt="Level 1-2 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>1-2. Turning</b> Tables and counters break the straight line, so players combine moving and turning.</p></li>
+          <li data-tab="1-1"><figure><img src="assets/img/debug-diner/level-1-1-sketch.webp" alt="Planning sketch of level 1-1" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-1-1-game.webp" alt="Level 1-1 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>1-1. Commands in order</b> Only Move is available. You set the distance by adding or removing blocks.</p></li>
+          <li data-tab="1-2"><figure><img src="assets/img/debug-diner/level-1-2-sketch.webp" alt="Planning sketch of level 1-2" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-1-2-game.webp" alt="Level 1-2 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>1-2. Turning</b> Tables and counters break the straight line, so you combine moving and turning.</p></li>
           <li data-tab="1-3"><figure><img src="assets/img/debug-diner/level-1-3-sketch.webp" alt="Planning sketch of level 1-3" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-1-3-game.webp" alt="Level 1-3 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>1-3. Loops</b> Five cells in a straight line make the repetition obvious before Loop appears.</p></li>
           <li data-tab="1-4"><figure><img src="assets/img/debug-diner/level-1-4-sketch.webp" alt="Planning sketch of level 1-4" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-1-4-game.webp" alt="Level 1-4 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>1-4. Loops with several commands</b> The detour repeats one pattern, so one loop covers the whole path.</p></li>
-          <li data-tab="2-1"><figure><img src="assets/img/debug-diner/level-2-1-sketch.webp" alt="Planning sketch of level 2-1" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-2-1-game.webp" alt="Level 2-1 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>2-1. Functions</b> Two robots have routes of equal length. Players define the steps once and both robots call them.</p></li>
+          <li data-tab="2-1"><figure><img src="assets/img/debug-diner/level-2-1-sketch.webp" alt="Planning sketch of level 2-1" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-2-1-game.webp" alt="Level 2-1 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>2-1. Functions</b> Two robots have routes of equal length. You define the steps once and both robots call them.</p></li>
           <li data-tab="2-2"><figure><img src="assets/img/debug-diner/level-2-2-sketch.webp" alt="Planning sketch of level 2-2" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-2-2-game.webp" alt="Level 2-2 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>2-2. Timing</b> Two routes cross in a corridor. Adding Wait lets the robots pass one after the other.</p></li>
-          <li data-tab="2-3"><figure><img src="assets/img/debug-diner/level-2-3-sketch.webp" alt="Planning sketch of level 2-3" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-2-3-game.webp" alt="Level 2-3 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>2-3. Reading a program</b> A robot at the exit already has a program that keeps it turning. Players read it and fix it.</p></li>
+          <li data-tab="2-3"><figure><img src="assets/img/debug-diner/level-2-3-sketch.webp" alt="Planning sketch of level 2-3" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-2-3-game.webp" alt="Level 2-3 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>2-3. Reading a program</b> A robot at the exit already has a program that keeps it turning. You read it and fix it.</p></li>
           <li data-tab="3-1"><figure><img src="assets/img/debug-diner/level-3-1-sketch.webp" alt="Planning sketch of level 3-1" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-3-1-game.webp" alt="Level 3-1 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>3-1. Conditions</b> Chairs mark the turning points. The robot turns left if a chair is ahead and moves forward otherwise.</p></li>
-          <li data-tab="3-2"><figure><img src="assets/img/debug-diner/level-3-2-sketch.webp" alt="Planning sketch of level 3-2" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-3-2-game.webp" alt="Level 3-2 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>3-2. Conditions and facing</b> The table can only be reached from below, so players check which way the robot faces.</p></li>
-          <li data-tab="3-3"><figure><img src="assets/img/debug-diner/level-3-3-sketch.webp" alt="Planning sketch of level 3-3" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-3-3-game.webp" alt="Level 3-3 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>3-3. Debugging with two robots</b> A preset robot blocks the exit. Players change its program first, then send the main robot through.</p></li>
+          <li data-tab="3-2"><figure><img src="assets/img/debug-diner/level-3-2-sketch.webp" alt="Planning sketch of level 3-2" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-3-2-game.webp" alt="Level 3-2 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>3-2. Conditions and facing</b> The table can only be reached from below, so you check which way the robot faces.</p></li>
+          <li data-tab="3-3"><figure><img src="assets/img/debug-diner/level-3-3-sketch.webp" alt="Planning sketch of level 3-3" width="360" height="341" loading="lazy"><figcaption>My sketch</figcaption></figure><figure><img src="assets/img/debug-diner/level-3-3-game.webp" alt="Level 3-3 in the game" width="520" height="520" loading="lazy"><figcaption>In the game</figcaption></figure><p><b>3-3. Debugging with two robots</b> A preset robot blocks the exit. You change its program first, then send the main robot through.</p></li>
         </ul>
       </section>
       <section id="built">
@@ -133,7 +141,7 @@
         <p>The level designs, the dialogue system, the first-level tutorial, and the tooltip component are mine. My teammates built the block editor, the command interpreter, the grid, and the collision.</p>
       </section>
       <section id="learned">
-        <h2>What I took from it</h2>
+        <h2>What I learned</h2>
         <p>Miles, who was responsible for programming, understood how the concepts built on one another. I focused on how players would meet them in play. I drafted several levels for each goal, and he used the drafts to decide the teaching order. Having concrete levels to discuss helped us make decisions together.</p>
       </section>
       <nav class="next" aria-label="Next project"><a href="post-apocalyptic.html">Next project<strong>Post-Apocalyptic</strong></a></nav>

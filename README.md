@@ -8,19 +8,19 @@ This is a plain HTML and CSS site. There is nothing to install and nothing to bu
 
 | File | What it is |
 |---|---|
-| `index.html` | Home page and introduction |
+| `index.html` | Home page. A playable level, then one block for each project |
 | `into-it.html` | Into It |
 | `debug-diner.html` | Debug Diner |
 | `combat-paper.html`, `sekiro-posture.html` | DiGRA paper and the Sekiro analysis |
 | `post-apocalyptic.html` | Tabletop game |
 | `about.html`, `resume.html` | About and resume |
 | `assets/style.css` | All colors, fonts, and layout |
-| `assets/site.js` | Menu button, looping clips, level lists, the spectrums, and the dice |
-| `assets/js/into-it-levels.js`, `assets/js/into-it-play.js` | The two Into It levels that run in the browser. The first file holds the layouts and rules, the second draws them |
+| `assets/site.js` | Menu button, looping clips, the scroll marker on the home page, the YouTube trailer, level lists, the spectrums, and the dice |
+| `assets/js/into-it-levels.js`, `assets/js/into-it-play.js` | The three Into It levels that run in the browser, one on the home page and two on the project page. The first file holds the layouts and rules, the second draws them |
 | `assets/js/debug-diner-play.js` | The two Debug Diner levels that run in the browser |
 | `assets/img/`, `assets/video/`, `assets/fonts/` | Images, video, and fonts |
 | `code/into-it/` | Unity scripts shown on the Into It page |
-| `downloads/` | The Windows build of Into It |
+| `downloads/` | The Windows builds of Into It and Debug Diner |
 
 ## Common edits
 

@@ -15,6 +15,7 @@
   <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/site.js" defer></script>
+  <script type="module" src="assets/js/into-it-play.js"></script>
 </head>
 <body class="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -35,6 +36,7 @@
         <p class="group">Research</p>
         <ul aria-label="Research">
           <li><a href="combat-paper.html">Combat System Design</a></li>
+          <li><a href="sekiro-posture.html">Sekiro Analysis</a></li>
         </ul>
         <ul class="last">
           <li><a href="about.html">About</a></li>
@@ -42,36 +44,58 @@
       </nav>
     </header>
     <main id="main">
-      <h1><span>I’m Jiayong Sun.</span> <span>You can call me Michael.</span></h1>
-      <p class="lead">I love games that do a lot with a few mechanics.</p>
-      <p>I’m a senior in the Games program at the University of Utah. My main interest is real-time melee combat in action games, and I also make puzzle games.</p>
-      <div class="works">
-      <section class="pair" aria-labelledby="digital">
+      <div class="start">
+        <h1><span>I’m Jiayong Sun.</span> <span>You can call me Michael.</span></h1>
+        <p class="lead">I love games that do a lot with a few mechanics.</p>
+        <p>I’m a senior in the Games program at the University of Utah. My main interest is <span class="nowrap">real-time</span> melee combat in action games, and I also make puzzle games.</p>
+        <div class="play" data-play="9" data-intro hidden>
+          <canvas tabindex="0" role="application" aria-label="Playable level from Into It. Use W, A, S, and D to move and R to restart."></canvas>
+          <div class="controls">
+            <div class="pad"><button type="button" data-move="up" aria-label="Move forward">W</button><button type="button" data-move="left" aria-label="Move left">A</button><button type="button" data-move="down" aria-label="Move back">S</button><button type="button" data-move="right" aria-label="Move right">D</button></div>
+            <p><b data-status role="status"></b><span data-hint></span></p>
+            <div class="tools"><button type="button" data-restart>Restart</button><button type="button" data-solve>Show the solution</button></div>
+          </div>
+        </div>
+        <noscript><img src="assets/img/into-it/level-09.webp" alt="Level 9 of Into It" width="1025" height="640" loading="lazy"></noscript>
+      </div>
+      <section aria-labelledby="digital">
         <h2 id="digital">Digital games</h2>
-        <a class="work " href="into-it.html">
-          <video data-clip muted loop playsinline preload="none" poster="assets/img/into-it/clip-gearbox.webp" width="960" height="640" aria-hidden="true" tabindex="-1"><source src="assets/video/gearbox.mp4" type="video/mp4"></video>
-          <span class="body"><strong>Into It</strong><span>Players cleared my levels. Did they learn by solving, or just remember what worked?</span><small>Solo. Design and programming.</small></span>
+        <a class="work" href="into-it.html">
+          <video data-clip muted loop playsinline preload="none" poster="assets/img/into-it/clip-lock-it-up.webp" width="1280" height="720" aria-hidden="true" tabindex="-1"><source src="assets/video/lock-it-up.mp4" type="video/mp4"></video>
+          <span class="body"><span><strong>Into It</strong><small>Solo. Design and programming.</small></span><span><span class="say">One key press moves you and every NPC at the same time. Use that to reach the exit.</span><br><span class="button">View project</span></span></span>
         </a>
         <a class="work diner" href="debug-diner.html">
-          <video data-clip muted loop playsinline preload="none" poster="assets/img/debug-diner/level-1-1-game.webp" width="640" height="640" aria-hidden="true" tabindex="-1"><source src="assets/video/debug-diner-levels.mp4" type="video/mp4"></video>
-          <span class="body"><strong>Debug Diner</strong><span>Can someone who has never programmed learn loops by guiding a robot waiter?</span><small>Team of six. Level design and programming.</small></span>
+          <video data-clip muted loop playsinline preload="none" poster="assets/img/debug-diner/clip-levels.webp" width="1280" height="720" aria-hidden="true" tabindex="-1"><source src="assets/video/debug-diner-levels.mp4" type="video/mp4"></video>
+          <span class="body"><span><strong>Debug Diner</strong><small>Team of six. Level design and programming.</small></span><span><span class="say">Connect programming blocks to guide robot waiters, and learn loops and conditions along the way.</span><br><span class="button">View project</span></span></span>
         </a>
       </section>
       <section aria-labelledby="tabletop">
         <h2 id="tabletop">Tabletop game</h2>
         <a class="work apoc" href="post-apocalyptic.html">
           <video data-clip muted loop playsinline preload="none" poster="assets/img/post-apocalyptic/cover.webp" width="1280" height="720" aria-hidden="true" tabindex="-1"><source src="assets/video/post-apocalyptic.mp4" type="video/mp4"></video>
-          <span class="body"><strong>Post-Apocalyptic</strong><span>What happens when dice set your options but never decide if you fail?</span><small>Solo. Rules, cards, and board.</small></span>
+          <span class="body"><span><strong>Post-Apocalyptic</strong><small>Solo. Rules, cards, and board.</small></span><span><span class="say">Roll five dice, give each one a job, and keep your fortress running for fourteen days.</span><br><span class="button">View project</span></span></span>
         </a>
       </section>
       <section aria-labelledby="research">
         <h2 id="research">Research</h2>
         <a class="work paper" href="combat-paper.html">
-          <img src="assets/img/paper/spectrum.webp" alt="Three spectrums from the paper with games placed along them" width="1080" height="540" loading="lazy">
-          <span class="body"><strong>Combat System Design for Action Games</strong><span>Why do games with the same basic actions fight so differently?</span><small>First author. Published at DiGRA 2026.</small></span>
+          <div class="spectrums" aria-hidden="true"><div class="axis"><span>Fast</span><span>Slow</span><ul><li style="left:10%">Devil May Cry 5</li><li style="left:50%">Nioh 2</li><li style="left:90%">Dark Souls III</li></ul></div><div class="axis"><span>Reaction</span><span>Anticipation</span><ul><li style="left:10%">Devil May Cry 5</li><li style="left:50%">Monster Hunter</li><li style="left:90%">Dark Souls III</li></ul></div><div class="axis"><span>Tactical</span><span>Strategic</span><ul><li style="left:10%">Street Fighter 6</li><li style="left:90%">Monster Hunter</li></ul></div></div>
+          <span class="body"><span><strong>Combat System Design for Action Games</strong><small>First author. Published at DiGRA 2026.</small></span><span><span class="say">Many action games share the same basic moves. This paper describes what makes them fight so differently.</span><br><span class="button">View project</span></span></span>
+        </a>
+        <a class="work paper short" href="sekiro-posture.html">
+          
+          <span class="body"><span><strong>How Sekiro Uses Posture to Drive Combat</strong><small>Critical analysis.</small></span><span><span class="say">Sekiro gives you a small set of actions and still plays fast. This analysis shows how one gauge makes that happen.</span><br><span class="button">Read it</span></span></span>
         </a>
       </section>
-      </div>
+      <section aria-labelledby="combat">
+        <h2 id="combat">Combat design work</h2>
+        <div class="roles">
+          <div><h3>Tencent Games</h3><p>Combat design intern, 2026. I designed and implemented a combat level and its boss for Naruto Mobile.</p></div>
+          <div><h3>Kuro Games</h3><p>Combat design intern, 2025. I designed three undead enemy prototypes and their AI for Wuthering Waves.</p></div>
+          <div><h3>Arcane Samurai</h3><p>In development. I am the lead designer of a boss-focused action game made by a team of four.</p></div>
+        </div>
+        <p class="actions"><a class="second" href="about.html">More about me</a></p>
+      </section>
     </main>
   </div>
 </body>

@@ -34,7 +34,6 @@ h3 { font-size: 1.1875rem; line-height: 1.3; font-weight: 700; margin: 2.25rem 0
 figure { margin: 1.5rem 0; }
 figcaption { margin-top: .5rem; font-size: .9375rem; line-height: 1.45; color: var(--soft); }
 .lead { font-size: 1.3125rem; line-height: 1.45; max-width: 44ch; margin: 1rem 0; }
-.ask { font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.3; font-weight: 600; max-width: 34ch; text-wrap: balance; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 5; background: var(--ink); color: var(--ground); padding: .5rem 1rem; }
 
@@ -48,7 +47,7 @@ section { padding-top: 3.5rem; }
 .rail .last { margin-top: 1.75rem; }
 .rail li a { display: block; padding: .28rem 0; line-height: 1.3; font-weight: 550; text-decoration: none; }
 .rail li a:hover { text-decoration: underline; }
-.rail [aria-current] { font-weight: 700; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .3em; text-decoration-color: var(--action); }
+.rail [aria-current], .rail .here { font-weight: 700; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .3em; text-decoration-color: var(--action); }
 .menu { display: none; }
 
 /* ------------------------------------------------------- buttons and links */
@@ -66,21 +65,36 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ------------------------------------------------------------------- home */
 .home h1 span { display: block; }
-.works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 1.5rem; margin-top: 2.25rem; }
-.works section { padding: 0; }
-.works .pair { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
-.works .pair h2 { grid-column: 1 / -1; }
-.works h2 { font-size: 1.125rem; margin-bottom: .6rem; }
-.work { display: flex; flex-direction: column; height: calc(100% - 2rem); text-decoration: none; background: var(--ground); color: var(--ink); }
-.works .pair .work { height: auto; }
+.nowrap { white-space: nowrap; }
+/* The first screen. It stops short of the window so that the first project shows below it. */
+.start { display: flex; flex-direction: column; min-height: calc(100svh - 9.5rem); }
+.start .play { flex: 1; display: flex; flex-direction: column; margin: 0; border: 0; }
+.start .play canvas { flex: 1 1 0; height: 0; min-height: 17rem; max-height: 36rem; }
+.start .play b { font-weight: 700; }
+.start .play .controls { border: 0; padding: .5rem 0 0; }
+.start .play .controls p span { display: block; font-weight: 400; color: var(--soft); }
+.start noscript img { width: 100%; }
+
+/* One project after another, each as wide as the column. */
+.home section { padding-top: 4.5rem; }
+.home .start + section { padding-top: 3rem; }
+.home h2 { font-size: 1.375rem; margin-bottom: .9rem; }
+.work { display: block; text-decoration: none; background: var(--ground); color: var(--ink); }
+.work + .work { margin-top: 2.5rem; }
 .work:not(.diner):not(.paper):not(.apoc) { background: var(--panel); }
-.work img, .work video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--ground); }
-.work.diner video { object-fit: contain; background: #000; }
-.work.paper img { object-fit: contain; background: #655d56; }
-.work .body { display: flex; flex-direction: column; gap: .35rem; padding: 1rem 1.15rem 1.2rem; line-height: 1.45; }
-.work strong { font-size: 1.375rem; line-height: 1.2; }
-.work small { font-size: .9375rem; color: var(--soft); }
-.work:hover strong { text-decoration: underline; text-decoration-thickness: 2px; }
+.work video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--ground); }
+.work .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: .5rem 2.5rem; align-items: start; padding: 1.6rem 1.75rem 1.75rem; line-height: 1.45; }
+.work strong { font-size: 2rem; line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
+.work small { display: block; margin-top: .6rem; font-size: 1rem; color: var(--soft); }
+.work .say { font-size: 1.1875rem; }
+.work .button { margin-top: 1rem; }
+.work:hover strong, .work:hover .button { text-decoration: underline; text-decoration-thickness: 2px; }
+.work .spectrums { margin: 0; padding: 3.5rem 3rem 1.25rem; font-size: 1.1875rem; }
+.work.short { margin-top: 1.5rem; }
+.work.short strong { font-size: 1.5rem; }
+.roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem 2rem; }
+.roles h3 { margin: 0 0 .3rem; }
+.roles p { margin: 0; }
 
 /* ---------------------------------------------------------- project pages */
 .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem 1.5rem; margin: 1.5rem 0 0; padding: 1.1rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); line-height: 1.4; }
@@ -102,6 +116,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .top .wide { margin: 1.75rem 0 0; }
 .frame { position: relative; }
 .clip video { width: 100%; }
+.tube { position: relative; display: block; color: #fff; font-weight: 700; text-decoration: none; }
+.tube img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.tube span { position: absolute; left: 1rem; bottom: 1rem; padding: .7rem 1.1rem; background: var(--action); color: var(--on-action); }
+.tube:hover span { text-decoration: underline; }
+iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
 .clip button { position: absolute; right: .5rem; bottom: .5rem; background: rgba(20, 20, 18, .72); color: #fff; border: 0; padding: .25rem .65rem; font-size: .875rem; }
 
 details { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 1.75rem 0; }
@@ -264,10 +283,16 @@ th, td { text-align: left; vertical-align: top; padding: .65rem 1.25rem .65rem 0
   section { padding-top: 3rem; }
   .split, .flip, .bench { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
   .flip > :first-child { order: 0; }
-  .works { grid-template-columns: minmax(0, 1fr); margin-top: 1.5rem; gap: 1.75rem; }
-  .works .pair { gap: 1.25rem; }
-  .works .pair h2 { margin-bottom: -.65rem; }
-  .work, .works .pair .work { height: auto; }
+  .start { min-height: 0; }
+  .start .play canvas { flex: none; height: 14rem; min-height: 0; }
+  .start .play .controls { grid-template-columns: auto 1fr; justify-items: start; text-align: left; gap: .75rem 1.1rem; }
+  .start .play .tools { grid-column: 1 / -1; }
+  .home section { padding-top: 3rem; }
+  .work .body { grid-template-columns: minmax(0, 1fr); padding: 1.1rem 1.15rem 1.25rem; gap: .75rem; }
+  .work strong { font-size: 1.5rem; }
+  .work .say { font-size: 1.0625rem; }
+  .work .spectrums { padding: 1.75rem 1.25rem .5rem; font-size: 1rem; }
+  .roles { grid-template-columns: minmax(0, 1fr); }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .play .controls { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   .tabs span { flex-basis: 100%; margin: .25rem 0 0; }

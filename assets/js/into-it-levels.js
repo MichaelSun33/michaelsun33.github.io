@@ -1,4 +1,4 @@
-// Two levels of Into It, copied from the grid positions in the Unity scenes.
+// Three levels of Into It, copied from the grid positions in the Unity scenes.
 // x runs right, z runs away from the camera, y runs up. Actors stand on y = 0.
 const row = (x0, x1, z) => Array.from({ length: x1 - x0 + 1 }, (_, i) => [x0 + i, z]);
 
@@ -23,6 +23,19 @@ export const LEVELS = {
     exit: [10, 0],
     player: [0, 0],
     npcs: [[0, 3]],
+  },
+  9: {
+    name: "Pick-a-Side",
+    floor: [...row(0, 5, 0), [3, 1], [3, -1], [3, -2], [6, -3]],
+    blocks: [
+      { x: 4, z: 0, solid: false }, { x: 3, z: 2, solid: false },
+      { x: 6, z: 0, solid: true }, { x: 6, z: -1, solid: true }, { x: 6, z: -2, solid: true },
+    ],
+    switches: [[3, 1]],
+    exit: [6, -3],
+    player: [0, 0],
+    npcs: [[3, -2]],
+    turns: [1],
   },
 };
 
@@ -62,8 +75,11 @@ export const finished = (level, state) => same(state.player, level.exit);
 export function step(level, state, [dx, dz]) {
   if (trapped(level, state) || finished(level, state)) return state;
   const shift = (p) => [p[0] + dx, p[1] + dz];
-  const npcs = state.npcs.map((p) => {
-    const to = shift(p);
+  const npcs = state.npcs.map((p, i) => {
+    // An NPC reads the key from its own facing. "turns" counts quarter turns to the left.
+    let [nx, nz] = [dx, dz];
+    for (let n = level.turns?.[i] || 0; n > 0; n--) [nx, nz] = [-nz, nx];
+    const to = [p[0] + nx, p[1] + nz];
     return !same(to, state.player) && canMove(level, state, p, to) ? to : p;
   });
   const goal = shift(state.player);

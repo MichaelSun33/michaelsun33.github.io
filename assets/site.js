@@ -38,6 +38,29 @@ document.querySelectorAll("[data-clip]").forEach((video) => {
   clips.observe(video);
 });
 
+// The home page marks the project you have scrolled to in the menu.
+const stops = [...document.querySelectorAll(".home .work")];
+if (stops.length) {
+  const link = (work) => document.querySelector(`.rail a[href="${work.getAttribute("href")}"]`);
+  const watch = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => link(target)?.classList.toggle("here", isIntersecting));
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  stops.forEach((work) => watch.observe(work));
+}
+
+// A YouTube video is loaded only after you press it.
+document.querySelectorAll("[data-youtube]").forEach((link) => {
+  link.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const player = make("iframe", { title: link.dataset.title, allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowFullscreen: true });
+    player.referrerPolicy = "strict-origin-when-cross-origin";
+    player.src = `https://www.youtube-nocookie.com/embed/${link.dataset.youtube}?autoplay=1&rel=0`;
+    link.replaceWith(player);
+    player.focus();
+  });
+});
+
 // 3. Pictures with two states, such as the pressure switch.
 document.querySelectorAll(".demo").forEach((demo) => {
   const button = demo.querySelector("button");
